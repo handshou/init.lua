@@ -1,7 +1,11 @@
 local plugins = require("lazy.core.config").plugins
 assert(plugins["smart-splits.nvim"] ~= nil)
 assert(plugins["vim-tmux-navigator"] == nil)
-for _, name in ipairs({ "backend-tmux", "smart-splits-backend-herdr", "smart-splits-backend-rex" }) do
+assert(plugins["smart-splits-backend-herdr"] == nil)
+if vim.env.REX_BLOCK and not vim.env.REX_SESSION then
+	assert(require("smart-splits-backend-rex.rex").in_rex())
+end
+for _, name in ipairs({ "backend-tmux", "smart-splits-backend-rex" }) do
 	assert(plugins[name] ~= nil, "Missing multiplexer backend: " .. name)
 end
 
