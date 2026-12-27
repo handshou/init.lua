@@ -166,14 +166,13 @@ local plugin = {
         version = "^3.0.0",
         lazy = false,
         dependencies = {
-            { "adriankarlen/smart-splits-backend-herdr", main = "smart-splits-backend-herdr", opts = {} },
             { "rawnly/smart-splits-backend-rex", main = "smart-splits-backend-rex", opts = {} },
             { "smart-splits-nvim/backend-tmux", main = "smart-splits-backend-tmux", opts = {} },
         },
         opts = {
             move = { at_edge = "stop" },
             mux = {
-                backend = { "smart-splits-backend-tmux", "smart-splits-backend-herdr", "smart-splits-backend-rex" },
+                backend = { "smart-splits-backend-tmux", "smart-splits-backend-rex" },
             },
         },
         keys = {
